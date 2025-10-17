@@ -1,0 +1,31 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Post {
+  id      Int      @id @default(autoincrement())
+  title   String
+  date    DateTime @default(now())
+  content String
+}
+
+model Preferences {
+  id                   Int    @id @default(autoincrement())
+  user_email           String
+  user_fullname        String
+  user_profile_picture String
+  username             String
+  user_description     String
+  // Add more customizations
+  mobile_number        String?   // User's mobile number (optional)
+  favorite_locations   Json?     // Array of favorite locations: [{ name, landmark, type, coordinates, ... }]
+  interests            String[] @default([]) // Array of user interests (default empty array)
+  pan                  String?   // PAN number
+  cibil_score          Int?      // CIBIL / credit score
+}
